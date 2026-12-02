@@ -1363,7 +1363,7 @@ export default function App() {
       root.style.setProperty('--fs', `${fs}px`)
       placed = slides.map((slide, slideIndex) =>
         slide.objects.map((object, objectIndex) => {
-          const image = stage.querySelector<HTMLImageElement>(
+          const image = stage?.querySelector<HTMLImageElement>(
             `.obj[data-slide="${slideIndex}"][data-k="${objectIndex}"] img`,
           )
           const ratio =
