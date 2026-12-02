@@ -1,0 +1,12 @@
+art-index.png
+art-products.png
+art-products-2.jpg
+art-blog.png
+art-contact.png
+art-banner.png
+shop-5.png
+shop-6.png
+shop-7.png
+shop-8.png
+shop-9.png
+shop-10.png

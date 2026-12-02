@@ -28,16 +28,34 @@ function worksGallery(): Plugin {
 
   const listFolder = (folder: string, id: string) => {
     if (!fs.existsSync(folder)) return []
-    return fs
+    const names = fs
       .readdirSync(folder)
       .filter((name) => imagePattern.test(name) && !name.startsWith('.'))
-      .sort((a, b) => {
-        const rank = (name: string) =>
-          name.toLowerCase().startsWith('cover') ? 0 : preferredCover.has(name) ? 1 : 2
-        const difference = rank(a) - rank(b)
-        if (difference !== 0) return difference
-        return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
-      })
+    const orderPath = path.join(folder, 'order.txt')
+    const orderLines = fs.existsSync(orderPath)
+      ? fs
+          .readFileSync(orderPath, 'utf8')
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter((line) => line && !line.startsWith('#'))
+      : []
+    const excluded = new Set(
+      orderLines.filter((line) => line.startsWith('-')).map((line) => line.slice(1).trim()),
+    )
+    const ordered = orderLines.filter((line) => !line.startsWith('-'))
+    const visible = names.filter((name) => !excluded.has(name))
+    const rank = new Map(ordered.map((name, index) => [name, index]))
+    visible.sort((a, b) => {
+      const aRank = rank.has(a) ? rank.get(a)! : Number.POSITIVE_INFINITY
+      const bRank = rank.has(b) ? rank.get(b)! : Number.POSITIVE_INFINITY
+      if (aRank !== bRank) return aRank - bRank
+      const cover = (name: string) =>
+        name.toLowerCase().startsWith('cover') ? 0 : preferredCover.has(name) ? 1 : 2
+      const difference = cover(a) - cover(b)
+      if (difference !== 0) return difference
+      return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+    })
+    return visible
       .map((name) => `./works/${id}/${encodeURIComponent(name)}`)
   }
 
