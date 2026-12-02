@@ -47,32 +47,6 @@ const skills = [
   'AutoCAD',
 ]
 
-const diplomas = [
-  {
-    src: './about/education-2.jpg',
-    title: 'Art school diploma',
-    detail: 'Tallinna vanalinna kunstikeskus, 2011',
-  },
-  {
-    src: './about/education-1.jpg',
-    title: 'Vocational certificate',
-    detail: 'Software and database administration, 2016',
-  },
-]
-
-const competitions = [
-  {
-    src: './about/competition-1.jpg',
-    title: 'Linnalaps 2006',
-    detail: 'Tubli laps, Linnaleht',
-  },
-  {
-    src: './about/competition-2.jpg',
-    title: 'Honorable mention',
-    detail: 'International Environmental Children’s Drawing Contest, 2006',
-  },
-]
-
 const phrases = [
   "I'm Erik Sabin, I am 30 years old. Originally from Estonia.",
   'I graduated from Eesti Ettevõtluskõrgkool Mainor.',
@@ -378,31 +352,6 @@ function OtherCards({ current, go }: { current?: string; go: (hash: string) => v
         ))}
       </div>
     </section>
-  )
-}
-
-function Shots({
-  items,
-  onOpen,
-}: {
-  items: { src: string; title: string; detail: string }[]
-  onOpen: (sources: string[], index: number) => void
-}) {
-  const sources = items.map((item) => item.src)
-  return (
-    <div className="pair">
-      {items.map((item, index) => (
-        <figure key={item.src}>
-          <button type="button" aria-label={item.title} onClick={() => onOpen(sources, index)}>
-            <img src={item.src} alt={`${item.title}. ${item.detail}`} />
-          </button>
-          <figcaption>
-            <strong>{item.title}</strong>
-            {item.detail}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
   )
 }
 
@@ -909,13 +858,7 @@ function WorkView({
   )
 }
 
-function AboutView({
-  go,
-  onOpen,
-}: {
-  go: (hash: string) => void
-  onOpen: (sources: string[], index: number) => void
-}) {
+function AboutView({ go }: { go: (hash: string) => void }) {
   return (
     <div style={{ background: '#9BA685' }}>
       <section className="cover">
@@ -945,11 +888,8 @@ function AboutView({
               ))}
             </ol>
           </div>
-          <div className="block-visual">
-            <Shots items={diplomas} onOpen={onOpen} />
-          </div>
         </section>
-        <section className="block is-flip">
+        <section className="block">
           <div className="block-copy">
             <h2>Skills</h2>
             <ul className="skills">
@@ -957,10 +897,6 @@ function AboutView({
                 <li key={skill}>{skill}</li>
               ))}
             </ul>
-          </div>
-          <div className="block-visual">
-            <h2>Participation in competitions</h2>
-            <Shots items={competitions} onOpen={onOpen} />
           </div>
         </section>
       </div>
@@ -2067,7 +2003,7 @@ export default function App() {
               onOpen={(images, index) => setViewer({ images, index })}
             />
           ) : screen.kind === 'about' ? (
-            <AboutView go={go} onOpen={(images, index) => setViewer({ images, index })} />
+            <AboutView go={go} />
           ) : (
             <ContactView go={go} />
           )}

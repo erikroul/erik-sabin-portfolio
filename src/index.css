@@ -872,7 +872,8 @@ html:not(.is-home) .discover {
 }
 
 .block-copy {
-  flex: 0 1 460px;
+  flex: 1 1 auto;
+  max-width: 920px;
 }
 
 .block-visual {
